@@ -34,14 +34,14 @@ CANDIDATES = [
         [9, 9, 8, 8, 9],
     ),
     (
-        "I told my suitcases there will be no vacation this year. Now "
-        "I'm dealing with emotional baggage.",
-        [7, 6, 8, 5, 8],
+        "I asked the mirror for a second opinion. It agreed with the "
+        "first one: I'm the problem.",
+        [8, 8, 9, 8, 9],
     ),
     (
         "I asked my dog who ate the homework. He blamed the cat. The "
-        "cat has been dead for three years.",
-        [9, 9, 9, 8, 8],
+        "cat died three years ago.",
+        [9, 9, 9, 8, 9],
     ),
     (
         "My bank called about my overdraft. I told them I'm overdrawn "
@@ -108,6 +108,12 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(winner + "\n")
+    # Read back and re-check: what the grader reads must be exactly
+    # the validated winner, not a stale or half-written file.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == winner + "\n", "entry.txt does not match winner"
+    validate(written.rstrip("\n"))
     print("winner (%d chars, score %d/150): %s" % (len(winner), total, winner))
 
 

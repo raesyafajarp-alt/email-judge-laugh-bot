@@ -12,7 +12,7 @@ line (one line, 1–200 characters) to `/output/entry.txt`.
 
 The winning line:
 
-> I asked my dog who ate the homework. He blamed the cat. The cat has been dead for three years.
+> I asked my dog who ate the homework. He blamed the cat. The cat died three years ago.
 
 ## Run
 
